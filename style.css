@@ -1,0 +1,178 @@
+* {
+    font-family: sans-serif;
+    box-sizing: border-box;
+} 
+html, body {
+    background-color: rgb(228, 228, 228);
+    max-width: 100%;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid rgb(200, 200, 200);
+    padding-bottom: 40px;
+
+    .title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        h1 {
+            font-size: 65px;
+            font-weight: 900;
+            margin-bottom: 0;
+        }
+        h2 {
+            font-size: 23px;
+            font-weight: 400;
+        }
+    }
+
+
+    .search {
+        display: flex;
+        justify-content: space-around;
+
+        .field {
+            width: 300px;
+
+            h3 {
+                color: rgb(119, 119, 119);
+                font-size: 18px;
+                font-weight: 300;
+            }
+
+            input, select {
+                width: 90%;
+                height: 40px;
+                font-size: 18px;
+                background: #ffffff;
+                border: 1px solid rgb(143, 143, 143);
+                border-radius: 10px;
+            }
+        }
+    }
+}
+
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 270px);
+    gap: 24px;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 30px 40px;
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 16px 18px 24px;
+
+            h2 {
+                margin: 0 0 10px;
+                color: rgb(0, 38, 66);
+                font-size: 22px;
+                font-weight: 800;
+            }
+
+            p {
+                margin: 6px 0;
+                color: rgb(60, 72, 88);
+                font-size: 16px;
+            }
+        }
+    }
+
+    .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        color: rgb(119, 119, 119);
+        font-size: 18px;
+    }
+}
+
+
+
+
+
+@media (max-width: 768px) {
+    header {
+        .title {
+            h1 {
+                font-size: 40px;
+            }
+            h2 {
+                font-size: 18px;
+                text-align: center;
+            }
+        }
+
+        .search {
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+
+            .field {
+                width: 100%;
+                max-width: 360px;
+            }
+        }
+    }
+
+    main {
+        gap: 16px;
+        padding: 20px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    header {
+        padding: 0 16px;
+
+        .title {
+            h1 {
+                font-size: 32px;
+            }
+            h2 {
+                font-size: 16px;
+            }
+        }
+
+        .field {
+            h3 {
+                font-size: 16px;
+            }
+
+            input, select {
+                width: 100%;
+            }
+        }
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        padding: 16px;
+
+        .card img {
+            height: 240px;
+        }
+    }
+}
